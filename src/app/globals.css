@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-flame-red: #f21d26;
+  --color-flame-red-dark: #c9141c;
+  --color-flame-black: #111111;
+  --color-flame-obsidian: #09090a;
+  --color-flame-charcoal: #19191b;
+  --color-flame-white: #fffaf3;
+  --color-flame-surface: #f4ebdd;
+  --color-flame-beige: #f4ebdd;
+  --color-flame-ivory: #fffaf3;
+  --color-flame-grey: #bdbdbd;
+  --color-flame-muted: #71717a;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-heading: var(--font-sora), "Sora", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-body: var(--font-manrope), "Manrope", sans-serif;
+}
+
+:root {
+  --flame-red: #f21d26;
+  --flame-black: #111111;
+  --flame-obsidian: #09090a;
+  --flame-white: #fffaf3;
+  --flame-surface: #f4ebdd;
+  --flame-beige: #f4ebdd;
+  --flame-ivory: #fffaf3;
+  --flame-grey: #bdbdbd;
+  --font-space-grotesk: "Space Grotesk";
+  --font-sora: "Sora";
+  --font-inter: "Inter";
+  --font-manrope: "Manrope";
+}
+
+html {
+  background-color: #09090a;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  background-color: #09090a;
+  color: #ffffff;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #f21d26;
+  color: #ffffff;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333336;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f21d26;
+}
+
+/* Subtle architectural marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Dual counter-scrolling brand marquee (4x duplicated rows -> 25% loop) */
+@keyframes scrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translate3d(-25%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-left {
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 48s linear infinite;
+}
+
+.marquee-right {
+  display: flex;
+  width: max-content;
+  animation: scrollRight 48s linear infinite;
+}
+
+.marquee-left:hover,
+.marquee-right:hover,
+.marquee-paused {
+  animation-play-state: paused;
+}
+
+/* Noise grain texture overlay for cinema depth */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Editorial grid hairline overlay for Media Ops personality */
+.digital-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .marquee-left,
+  .marquee-right {
+    animation: none;
+  }
+}
+
+/* Utility display font class */
+.font-display {
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-sora), "Sora", sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+}
+
+/* Hide default cursor cleanly only when custom cursor active on fine pointer */
+@media (pointer: fine) {
+
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button {
+    cursor: pointer;
+  }
+}
