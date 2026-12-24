@@ -757,7 +757,7 @@ export function FlameLanding() {
                 </h3>
               </div>
               <Link
-                href="/our-work"
+                href="/reels"
                 className="inline-flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.2em] text-white/75 uppercase hover:text-[#f21d26]"
               >
                 <span>Watch All {EVENT_REELS.length} Reels</span>
