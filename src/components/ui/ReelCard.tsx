@@ -58,7 +58,7 @@ export function ReelCard({
           : "border-white/12 bg-[#09090a] hover:border-[#f21d26]"
       }`}
     >
-      <div className="relative aspect-[9/14] w-full overflow-hidden bg-black">
+      <div className="relative aspect-[9/12] w-full overflow-hidden bg-black sm:aspect-[9/14]">
         <video
           ref={videoRef}
           src={reel.video}

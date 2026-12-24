@@ -47,6 +47,21 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -85,6 +100,8 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: marqueeScroll 32s linear infinite;
 }
 
@@ -116,12 +133,16 @@ body {
 .marquee-left {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: scrollLeft 48s linear infinite;
 }
 
 .marquee-right {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: scrollRight 48s linear infinite;
 }
 
@@ -129,6 +150,21 @@ body {
 .marquee-right:hover,
 .marquee-paused {
   animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .marquee-left,
+  .marquee-right {
+    animation-duration: 30s;
+  }
+}
+
+@media (hover: none) {
+  .animate-marquee:hover,
+  .marquee-left:hover,
+  .marquee-right:hover {
+    animation-play-state: running;
+  }
 }
 
 /* Noise grain texture overlay for cinema depth */

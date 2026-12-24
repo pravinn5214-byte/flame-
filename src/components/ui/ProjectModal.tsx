@@ -60,7 +60,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
             transition={{ duration: 0.38, ease: EASE_CINEMA }}
             onClick={(e) => e.stopPropagation()}
-            className="relative grid max-h-[92vh] w-full max-w-6xl grid-cols-1 overflow-hidden border border-white/15 bg-[#0e0e10] lg:grid-cols-12"
+            className="relative grid max-h-[92dvh] w-full max-w-6xl grid-cols-1 overflow-y-auto overscroll-contain border border-white/15 bg-[#0e0e10] lg:max-h-[92vh] lg:grid-cols-12 lg:overflow-hidden"
           >
             {/* Close Button */}
             <button
@@ -150,7 +150,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Right Editorial Details */}
-            <div className="flex max-h-[50vh] flex-col justify-between overflow-y-auto border-t border-white/10 p-6 md:p-8 lg:col-span-5 lg:max-h-[92vh] lg:border-l lg:border-t-0">
+            <div className="flex flex-col justify-between border-t border-white/10 p-5 sm:p-6 md:p-8 lg:col-span-5 lg:max-h-[92vh] lg:overflow-y-auto lg:border-l lg:border-t-0">
               <div>
                 <div className="flex flex-wrap items-center gap-2 pr-12">
                   <span className="bg-[#f21d26] px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.2em] text-white uppercase">

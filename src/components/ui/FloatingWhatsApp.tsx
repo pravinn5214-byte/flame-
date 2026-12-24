@@ -15,7 +15,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Flame Collectivex on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 border border-white/20 bg-[#111111]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#f21d26] hover:bg-[#f21d26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f21d26] md:bottom-7 md:right-7"
+      className="group fixed bottom-4 right-4 z-40 inline-flex items-center gap-2.5 border border-white/20 bg-[#111111]/95 px-3.5 py-3 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-[#f21d26] hover:bg-[#f21d26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f21d26] md:bottom-7 md:right-7 md:px-4"
     >
       <span className="relative flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f21d26] opacity-75 group-hover:bg-white" />

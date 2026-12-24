@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 interface WireframeWavesProps {
@@ -18,6 +18,16 @@ export function WireframeWaves({
   className = "",
   position = "bottom-left",
 }: WireframeWavesProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const lineColor =
     variant === "red"
       ? "rgba(242, 29, 38, 0.34)"
@@ -54,21 +64,30 @@ export function WireframeWaves({
         preserveAspectRatio="xMidYMid slice"
         className="h-full w-full"
       >
-        {curves.map(({ i, d, isAccent }) => (
-          <motion.path
-            key={i}
-            d={d}
-            stroke={isAccent ? accentColor : lineColor}
-            strokeWidth={isAccent ? 1.1 : 0.7}
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{
-              pathLength: { duration: 1.8 + i * 0.06, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 },
-              opacity: { duration: 0.9, delay: i * 0.02 },
-            }}
-          />
-        ))}
+        {curves.map(({ i, d, isAccent }) =>
+          isMobile ? (
+            <path
+              key={i}
+              d={d}
+              stroke={isAccent ? accentColor : lineColor}
+              strokeWidth={isAccent ? 1.1 : 0.7}
+            />
+          ) : (
+            <motion.path
+              key={i}
+              d={d}
+              stroke={isAccent ? accentColor : lineColor}
+              strokeWidth={isAccent ? 1.1 : 0.7}
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                pathLength: { duration: 1.8 + i * 0.06, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 },
+                opacity: { duration: 0.9, delay: i * 0.02 },
+              }}
+            />
+          )
+        )}
       </svg>
     </div>
   );

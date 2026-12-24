@@ -16,9 +16,9 @@ export function Footer() {
       {/* Subtle top red hairline */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#f21d26] via-[#f21d26]/40 to-transparent" />
 
-      <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-16 md:px-10 md:pt-20 lg:px-14">
+      <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-12 md:px-10 md:pb-10 md:pt-20 lg:px-14">
         {/* Top Row */}
-        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 md:gap-12 md:pb-14 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-5">
             <Link href="/" className="inline-block">

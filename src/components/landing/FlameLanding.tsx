@@ -134,7 +134,7 @@ function HeroTypewriterHeadline({ shouldReduce }: { shouldReduce: boolean | null
             : 0;
 
   return (
-    <h1 className="max-w-5xl font-display text-[clamp(1.65rem,4.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+    <h1 className="max-w-5xl font-display text-[clamp(1.32rem,5.4vw,2.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-white uppercase drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] md:text-[clamp(1.65rem,4.6vw,4.5rem)] md:leading-[1.02]">
       {/* Line 1: EXPERIENCES. starts flush-left and moves right as WE CREATE types */}
       <span className="flex items-baseline whitespace-nowrap">
         {l1Typed ? <span className="whitespace-pre">{l1Typed}</span> : null}
@@ -187,11 +187,25 @@ export function FlameLanding() {
   const hasMountedScrollRef = useRef(false);
 
   const shouldReduce = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const heroTextY = useTransform(heroScroll, [0, 1], shouldReduce ? [0, 0] : [0, 40]);
+  const heroTextY = useTransform(
+    heroScroll,
+    [0, 1],
+    shouldReduce || isMobile ? [0, 0] : [0, 40]
+  );
 
   const [partnerGroup, setPartnerGroup] = useState<PartnerGroup>("All");
   const [activeFilter, setActiveFilter] = useState<"All" | ProjectCategory>("All");
@@ -377,7 +391,7 @@ export function FlameLanding() {
       <section
         id="section-hero"
         ref={heroRef}
-        className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[#09090a] pt-28 pb-12 md:pb-16 lg:pb-20"
+        className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[#09090a] pb-20 pt-28 sm:pb-14 md:pb-16 lg:pb-20"
       >
         {!shouldReduce ? (
           <video
@@ -403,7 +417,7 @@ export function FlameLanding() {
 
         <motion.div
           style={{ y: heroTextY }}
-          className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14"
+          className="relative z-10 mx-auto w-full max-w-[1440px] px-6 will-change-transform md:px-10 lg:px-14"
         >
           <HeroTypewriterHeadline shouldReduce={shouldReduce} />
 
@@ -411,7 +425,7 @@ export function FlameLanding() {
             initial={shouldReduce ? { opacity: 1 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_CINEMA, delay: 0.35 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
           >
             <FlameButton href="/our-work" variant="primary" size="lg">
               Explore Our Work
@@ -428,7 +442,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-about"
-        className="relative overflow-hidden bg-[#f4ebdd] py-20 text-[#111111] md:py-28"
+        className="relative overflow-hidden bg-[#f4ebdd] py-14 text-[#111111] md:py-28"
       >
         <WireframeWaves
           variant="light"
@@ -472,12 +486,12 @@ export function FlameLanding() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-3">
             {HERO_STATS.map((stat, idx) => (
               <Reveal
                 key={stat.label}
                 delay={idx * 0.08}
-                className="flex flex-col justify-between border border-[#111111]/12 bg-[#fffaf3] p-7 md:p-8"
+                className="flex flex-col justify-between border border-[#111111]/12 bg-[#fffaf3] p-6 md:p-8"
               >
                 <div className="flex items-start justify-between">
                   <span className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-[#111111] lg:text-6xl">
@@ -504,7 +518,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-partners"
-        className="overflow-hidden border-t border-[#111111]/12 bg-[#f4ebdd] py-20 text-[#111111] md:py-24"
+        className="overflow-hidden border-t border-[#111111]/12 bg-[#f4ebdd] py-14 text-[#111111] md:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="flex flex-col justify-between gap-6 border-b border-[#111111]/12 pb-8 lg:flex-row lg:items-end">
@@ -515,7 +529,7 @@ export function FlameLanding() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar -mx-6 flex flex-nowrap gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {(["All", "Star Venues", "Media Brands", "Campuses"] as PartnerGroup[]).map(
                 (tab) => {
                   const isActive = partnerGroup === tab;
@@ -524,7 +538,7 @@ export function FlameLanding() {
                       key={tab}
                       type="button"
                       onClick={() => setPartnerGroup(tab)}
-                      className={`border px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors ${
+                      className={`shrink-0 whitespace-nowrap border px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors ${
                         isActive
                           ? "border-[#f21d26] bg-[#f21d26] text-white"
                           : "border-[#111111]/15 bg-[#fffaf3] text-[#111111]/75 hover:border-[#f21d26] hover:text-[#111111]"
@@ -545,11 +559,11 @@ export function FlameLanding() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
-          className="relative mt-12 flex flex-col gap-6 overflow-hidden py-4 sm:gap-8"
+          className="relative mt-8 flex flex-col gap-4 overflow-hidden py-3 sm:mt-12 sm:gap-8 sm:py-4"
         >
           {/* Warm Beige edge fades */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f4ebdd] to-transparent sm:w-32" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f4ebdd] to-transparent sm:w-32" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#f4ebdd] to-transparent sm:w-32" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#f4ebdd] to-transparent sm:w-32" />
 
           {[
             { items: row1Partners, trackClass: "marquee-left", prefix: "r1" },
@@ -576,12 +590,12 @@ export function FlameLanding() {
                     <div
                       key={`${partnerGroup}-${prefix}-${idx}-${item.name}`}
                       title={item.name}
-                      className="flex h-24 shrink-0 items-center justify-center px-6 sm:h-32 sm:px-10"
+                      className="flex h-20 shrink-0 items-center justify-center px-4 sm:h-32 sm:px-10"
                     >
                       <img
                         src={item.image}
                         alt={item.name}
-                        className={`max-h-[76px] max-w-[175px] object-contain transition-transform duration-300 ease-out hover:scale-110 sm:max-h-[100px] sm:max-w-[240px] ${modeClass}`}
+                        className={`max-h-[60px] max-w-[140px] object-contain transition-transform duration-300 ease-out hover:scale-110 sm:max-h-[100px] sm:max-w-[240px] ${modeClass}`}
                       />
                     </div>
                   );
@@ -608,7 +622,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-services"
-        className="border-t border-[#111111]/12 bg-[#f4ebdd] py-20 text-[#111111] md:py-28"
+        className="border-t border-[#111111]/12 bg-[#f4ebdd] py-14 text-[#111111] md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="flex flex-col justify-between gap-6 border-b border-[#111111]/15 pb-8 md:flex-row md:items-end">
@@ -626,13 +640,13 @@ export function FlameLanding() {
             </FlameButton>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:mt-10 md:gap-6 lg:grid-cols-3">
             {DIVISIONS.map((div, idx) => (
               <Reveal key={div.id} delay={idx * 0.08}>
                 <Link
                   href="/capabilities"
                   data-cursor="OPEN"
-                  className="group relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden border border-[#111111]/15 bg-[#111111] p-8 text-white transition-colors hover:border-[#f21d26]"
+                  className="group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden border border-[#111111]/15 bg-[#111111] p-6 text-white transition-colors hover:border-[#f21d26] sm:min-h-[400px] md:p-8 lg:min-h-[450px]"
                 >
                   <img
                     src={div.image}
@@ -656,7 +670,7 @@ export function FlameLanding() {
                     </span>
                   </div>
 
-                  <div className="relative mt-auto pt-24">
+                  <div className="relative mt-auto pt-14 lg:pt-24">
                     <h3 className="font-display text-3xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-[#f21d26]">
                       {div.title}
                     </h3>
@@ -693,7 +707,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-work"
-        className="bg-[#111111] py-20 text-white md:py-28"
+        className="bg-[#111111] py-14 text-white md:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
@@ -711,7 +725,7 @@ export function FlameLanding() {
             </FlameButton>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-6 mt-7 flex flex-nowrap gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {HOME_FILTERS.map((cat) => {
               const active = activeFilter === cat;
               return (
@@ -719,7 +733,7 @@ export function FlameLanding() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
-                  className={`border px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase transition-all ${
+                  className={`shrink-0 whitespace-nowrap border px-4 py-2 font-display text-[10px] font-semibold tracking-[0.18em] uppercase transition-all ${
                     active
                       ? "border-[#f21d26] bg-[#f21d26] text-white"
                       : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/40"
@@ -731,7 +745,7 @@ export function FlameLanding() {
             })}
           </div>
 
-          <motion.div layout className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
+          <motion.div layout className="mt-8 grid grid-cols-1 gap-7 md:mt-10 md:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <ProjectCard
@@ -746,7 +760,7 @@ export function FlameLanding() {
           </motion.div>
 
           {/* Compact Live Reels Preview */}
-          <div className="mt-16 border-t border-white/12 pt-12">
+          <div className="mt-12 border-t border-white/12 pt-10 md:mt-16 md:pt-12">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="font-display text-[10px] font-semibold tracking-[0.26em] text-[#f21d26] uppercase">
@@ -783,7 +797,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-approach"
-        className="relative overflow-hidden bg-[#f4ebdd] py-20 text-[#111111] md:py-28"
+        className="relative overflow-hidden bg-[#f4ebdd] py-14 text-[#111111] md:py-28"
       >
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -852,7 +866,7 @@ export function FlameLanding() {
       ===================================================== */}
       <section
         id="section-faqs"
-        className="border-t border-white/10 bg-[#09090a] py-20 text-white md:py-24"
+        className="border-t border-white/10 bg-[#09090a] py-14 text-white md:py-24"
       >
         <FaqPageJsonLd />
         <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
@@ -873,18 +887,18 @@ export function FlameLanding() {
             {previewFaqs.map((faq, idx) => {
               const isOpen = openFaq === faq.question;
               return (
-                <div key={faq.question} className="px-6">
+                <div key={faq.question} className="px-4 sm:px-6">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : faq.question)}
-                    className="group flex w-full items-center justify-between gap-4 py-5 text-left"
+                    className="group flex w-full items-center justify-between gap-4 py-4 text-left sm:py-5"
                   >
-                    <div className="flex items-baseline gap-4">
+                    <div className="flex items-baseline gap-3 sm:gap-4">
                       <span className="font-display text-xs font-bold text-[#f21d26]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-base font-bold text-white group-hover:text-[#f21d26] md:text-lg">
+                      <span className="font-display text-sm font-bold text-white group-hover:text-[#f21d26] sm:text-base md:text-lg">
                         {faq.question}
                       </span>
                     </div>
@@ -901,7 +915,7 @@ export function FlameLanding() {
                         transition={{ duration: 0.25, ease: EASE_CINEMA }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 pl-8 font-body text-sm leading-relaxed text-white/75">
+                        <p className="pb-5 pl-7 font-body text-xs leading-relaxed text-white/75 sm:pl-8 sm:text-sm">
                           {faq.answer}
                         </p>
                       </motion.div>

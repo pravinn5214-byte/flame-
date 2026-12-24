@@ -149,11 +149,11 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: EASE_CINEMA }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#09090a] px-6 pb-10 pt-28 lg:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: EASE_CINEMA }}
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-[#09090a] px-6 pb-8 pt-24 lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col border-t border-white/10">
               {NAV_LINKS.map((link, idx) => {
@@ -161,14 +161,14 @@ export function Navbar() {
                 return (
                   <motion.div
                     key={link.href}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * idx, duration: 0.35, ease: EASE_CINEMA }}
+                    transition={{ delay: 0.035 * idx, duration: 0.28, ease: EASE_CINEMA }}
                   >
                     <Link
                       href={link.href}
                       onClick={(e) => handleLinkClick(e, link.href)}
-                      className={`flex items-baseline justify-between border-b border-white/10 py-5 font-display text-2xl font-semibold tracking-tight uppercase ${
+                      className={`flex items-baseline justify-between border-b border-white/10 py-3.5 font-display text-xl font-semibold tracking-tight uppercase sm:py-5 sm:text-2xl ${
                         active ? "text-[#f21d26]" : "text-white hover:text-[#f21d26]"
                       }`}
                     >

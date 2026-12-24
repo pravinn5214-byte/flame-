@@ -18,7 +18,7 @@ export function ClosingCTA({
   subtext?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-white/10 bg-[#09090a] py-24 md:py-32 lg:py-36">
+    <section className="relative overflow-hidden border-t border-white/10 bg-[#09090a] py-16 md:py-32 lg:py-36">
       <WireframeWaves variant="red" position="bottom-left" className="h-[460px] w-full opacity-55" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_30%,rgba(242,29,38,0.18),transparent_48%)]" />
 
